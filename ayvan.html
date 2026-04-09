@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ayvan — Career Acceleration for B.Tech Graduates</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050A14;
+    --surface: #0B1120;
+    --surface2: #0F1929;
+    --border: rgba(99,179,237,0.12);
+    --border2: rgba(99,179,237,0.22);
+    --accent: #38BDF8;
+    --accent2: #818CF8;
+    --accent3: #34D399;
+    --gold: #F59E0B;
+    --text: #E2EAF4;
+    --muted: #7A93B2;
+    --bright: #FFFFFF;
+    --glow: rgba(56,189,248,0.18);
+    --glow2: rgba(129,140,248,0.14);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── Scrollbar ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 4px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 5%;
+    background: rgba(5,10,20,0.82);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.7rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--accent3); -webkit-text-fill-color: var(--accent3); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: 0.88rem;
+    font-weight: 500; letter-spacing: 0.3px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    background: var(--accent); color: #050A14; border: none;
+    padding: 9px 22px; border-radius: 8px; font-weight: 700;
+    font-size: 0.88rem; cursor: pointer; font-family: 'Syne', sans-serif;
+    transition: transform 0.2s, box-shadow 0.2s;
+    letter-spacing: 0.3px;
+  }
+  .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(56,189,248,0.35); }
+
+  /* ── SECTIONS ── */
+  section { padding: 110px 5%; }
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding-top: 140px;
+  }
+  .hero-grid-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(99,179,237,0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(99,179,237,0.055) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 0%, transparent 75%);
+  }
+  .hero-orb1 {
+    position: absolute; width: 620px; height: 620px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(56,189,248,0.11) 0%, transparent 70%);
+    top: -100px; right: -100px; z-index: 0;
+    animation: float 8s ease-in-out infinite;
+  }
+  .hero-orb2 {
+    position: absolute; width: 480px; height: 480px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(129,140,248,0.09) 0%, transparent 70%);
+    bottom: 0; left: -80px; z-index: 0;
+    animation: float 10s ease-in-out infinite reverse;
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-30px) scale(1.03); }
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 760px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.25);
+    border-radius: 100px; padding: 6px 14px;
+    font-size: 0.8rem; font-weight: 500; color: var(--accent);
+    letter-spacing: 0.5px; margin-bottom: 28px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .badge-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent3); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.6;transform:scale(1.3)} }
+
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.6rem, 6vw, 4.6rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -1.5px;
+    color: var(--bright);
+    margin-bottom: 24px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero-title .highlight {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-title .highlight2 {
+    background: linear-gradient(135deg, var(--accent3) 0%, #60E8B4 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-sub {
+    font-size: 1.15rem; color: var(--muted); max-width: 560px; margin-bottom: 40px;
+    font-weight: 300; line-height: 1.75;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; animation: fadeUp 0.6s 0.3s ease both; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), #0EA5E9);
+    color: #050A14; padding: 14px 30px; border-radius: 10px;
+    font-weight: 700; font-size: 1rem; cursor: pointer; border: none;
+    font-family: 'Syne', sans-serif; letter-spacing: 0.3px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(56,189,248,0.3);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(56,189,248,0.4); }
+  .btn-ghost {
+    background: transparent; color: var(--text);
+    border: 1px solid var(--border2);
+    padding: 14px 30px; border-radius: 10px;
+    font-weight: 500; font-size: 1rem; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s, border-color 0.2s;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .btn-ghost:hover { background: var(--glow); border-color: var(--accent); }
+  .hero-stats {
+    display: flex; gap: 40px; margin-top: 64px; flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+  .stat { border-left: 2px solid var(--accent); padding-left: 16px; }
+  .stat-num {
+    font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800;
+    color: var(--bright); line-height: 1;
+  }
+  .stat-label { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTION HEADERS ── */
+  .section-tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem; font-weight: 600;
+    color: var(--accent); letter-spacing: 2px;
+    text-transform: uppercase; margin-bottom: 14px;
+    padding: 4px 12px; border-radius: 4px;
+    background: rgba(56,189,248,0.08);
+    border: 1px solid rgba(56,189,248,0.18);
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.9rem, 4vw, 3rem);
+    font-weight: 800; color: var(--bright);
+    letter-spacing: -0.8px; line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .section-sub { color: var(--muted); font-size: 1.05rem; max-width: 560px; font-weight: 300; }
+
+  /* ── DIVIDER ── */
+  .section-divider { border: none; height: 1px; background: var(--border); margin: 0; }
+
+  /* ── MISSION / VISION ── */
+  #mission { background: var(--surface); }
+  .mv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 60px; }
+  .mv-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 18px; padding: 40px;
+    position: relative; overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .mv-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .mv-card:hover { border-color: var(--border2); transform: translateY(-4px); }
+  .mv-card:hover::before { transform: scaleX(1); }
+  .mv-icon { font-size: 2.2rem; margin-bottom: 18px; }
+  .mv-label { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--accent); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+  .mv-card h3 { font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--bright); margin-bottom: 14px; }
+  .mv-card p { color: var(--muted); font-size: 0.97rem; line-height: 1.75; }
+
+  /* ── COURSES ── */
+  #courses { background: var(--bg); }
+  .courses-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 60px; }
+  .course-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px; overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+  }
+  .course-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--border2);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  .course-header {
+    padding: 28px 28px 22px;
+    position: relative;
+  }
+  .course-card.python .course-header { background: linear-gradient(135deg, rgba(56,189,248,0.12), rgba(56,189,248,0.04)); border-bottom: 1px solid rgba(56,189,248,0.14); }
+  .course-card.java .course-header { background: linear-gradient(135deg, rgba(245,158,11,0.12), rgba(245,158,11,0.04)); border-bottom: 1px solid rgba(245,158,11,0.14); }
+  .course-card.cyber .course-header { background: linear-gradient(135deg, rgba(52,211,153,0.12), rgba(52,211,153,0.04)); border-bottom: 1px solid rgba(52,211,153,0.14); }
+  .course-icon-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .course-emoji { font-size: 2rem; }
+  .course-duration {
+    margin-left: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem; font-weight: 600;
+    padding: 4px 10px; border-radius: 6px;
+  }
+  .python .course-duration { background: rgba(56,189,248,0.12); color: var(--accent); border: 1px solid rgba(56,189,248,0.2); }
+  .java .course-duration { background: rgba(245,158,11,0.12); color: var(--gold); border: 1px solid rgba(245,158,11,0.2); }
+  .cyber .course-duration { background: rgba(52,211,153,0.12); color: var(--accent3); border: 1px solid rgba(52,211,153,0.2); }
+  .course-card h3 { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--bright); margin-bottom: 6px; }
+  .course-card p { color: var(--muted); font-size: 0.84rem; }
+  .course-body { padding: 22px 28px 28px; }
+  .curriculum-title { font-size: 0.75rem; font-weight: 600; color: var(--muted); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 14px; font-family: 'JetBrains Mono', monospace; }
+  .curriculum-modules { display: flex; flex-direction: column; gap: 8px; margin-bottom: 22px; }
+  .module {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 0.84rem; color: var(--text); line-height: 1.4;
+  }
+  .module-dot {
+    width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; margin-top: 6px;
+  }
+  .python .module-dot { background: var(--accent); }
+  .java .module-dot { background: var(--gold); }
+  .cyber .module-dot { background: var(--accent3); }
+  .tool-logos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .tool-badge {
+    display: flex; align-items: center; gap: 5px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 6px; padding: 4px 9px;
+    font-size: 0.75rem; color: var(--text); font-weight: 500;
+    font-family: 'JetBrains Mono', monospace;
+    transition: background 0.2s;
+  }
+  .tool-badge:hover { background: rgba(255,255,255,0.1); }
+  .tool-badge svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+  /* SVG LOGOS */
+  .svg-python { color: #3776AB; }
+  .svg-java { color: #007396; }
+  .svg-github { color: #E0E6F0; }
+  .svg-vscode { color: #0078D4; }
+  .svg-react { color: #61DAFB; }
+  .svg-spring { color: #6DB33F; }
+  .svg-mysql { color: #4479A1; }
+  .svg-linux { color: #FCC624; }
+  .svg-nmap { color: #0E7CE2; }
+  .svg-kali { color: #268BEE; }
+
+  /* ── MENTORSHIP ── */
+  #mentorship { background: var(--surface); }
+  .mentorship-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; margin-top: 60px; }
+  .mentor-steps { display: flex; flex-direction: column; gap: 6px; }
+  .step {
+    display: flex; gap: 20px; align-items: flex-start;
+    padding: 22px 24px; border-radius: 14px;
+    border: 1px solid transparent;
+    transition: background 0.3s, border-color 0.3s;
+  }
+  .step:hover { background: rgba(56,189,248,0.05); border-color: var(--border2); }
+  .step-num {
+    width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
+    background: linear-gradient(135deg, rgba(56,189,248,0.18), rgba(129,140,248,0.12));
+    border: 1px solid var(--border2);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 0.85rem; color: var(--accent);
+  }
+  .step h4 { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; color: var(--bright); margin-bottom: 4px; }
+  .step p { font-size: 0.86rem; color: var(--muted); }
+  .mentor-visual {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 22px; padding: 36px;
+    position: relative; overflow: hidden;
+  }
+  .mentor-visual::before {
+    content: ''; position: absolute; top: -60px; right: -60px;
+    width: 220px; height: 220px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(56,189,248,0.08), transparent 70%);
+  }
+  .mentor-card-inner { position: relative; z-index: 1; }
+  .mentor-avatar {
+    width: 68px; height: 68px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-size: 1.6rem; font-weight: 800; color: #050A14;
+    margin-bottom: 16px;
+    box-shadow: 0 0 0 3px rgba(56,189,248,0.25), 0 0 0 6px rgba(56,189,248,0.08);
+  }
+  .mentor-name { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--bright); margin-bottom: 2px; }
+  .mentor-role { font-size: 0.82rem; color: var(--accent); margin-bottom: 20px; font-family: 'JetBrains Mono', monospace; }
+  .mentor-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .mentor-tag {
+    background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.15);
+    border-radius: 6px; padding: 4px 10px; font-size: 0.78rem; color: var(--accent);
+  }
+  .mentor-quote {
+    font-size: 0.88rem; color: var(--muted); line-height: 1.7;
+    border-left: 2px solid var(--accent2);
+    padding-left: 14px; margin-top: 14px; font-style: italic;
+  }
+  .mnc-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+
+  /* MNC Logo Badges */
+  .mnc-badge {
+    padding: 7px 14px; border-radius: 8px; font-size: 0.8rem; font-weight: 700;
+    border: 1px solid; letter-spacing: 0.3px; font-family: 'Syne', sans-serif;
+  }
+  .mnc-infosys { background: rgba(0,82,163,0.15); border-color: rgba(0,82,163,0.4); color: #4DA6FF; }
+  .mnc-cognizant { background: rgba(0,100,204,0.15); border-color: rgba(0,100,204,0.4); color: #3B9EFF; }
+  .mnc-tcs { background: rgba(0,100,148,0.15); border-color: rgba(0,100,148,0.4); color: #00BFFF; }
+  .mnc-wipro { background: rgba(52,152,219,0.15); border-color: rgba(52,152,219,0.4); color: #5DADE2; }
+  .mnc-accenture { background: rgba(167,85,204,0.15); border-color: rgba(167,85,204,0.4); color: #C77DFF; }
+  .mnc-hcl { background: rgba(0,130,60,0.15); border-color: rgba(0,130,60,0.4); color: #2ECC71; }
+
+  /* ── BENEFITS ── */
+  #benefits { background: var(--bg); }
+  .benefits-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 60px; }
+  .benefit-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 28px 26px;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .benefit-card:hover { transform: translateY(-4px); border-color: var(--border2); }
+  .benefit-icon { font-size: 1.8rem; margin-bottom: 14px; }
+  .benefit-card h4 { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; color: var(--bright); margin-bottom: 8px; }
+  .benefit-card p { font-size: 0.86rem; color: var(--muted); line-height: 1.7; }
+
+  /* ── WHY AYVAN ── */
+  #why { background: var(--surface); }
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 60px; }
+  .why-card {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 16px; padding: 30px;
+    display: flex; gap: 18px; align-items: flex-start;
+    transition: border-color 0.3s;
+  }
+  .why-card:hover { border-color: var(--border2); }
+  .why-number {
+    font-family: 'Syne', sans-serif; font-size: 2.8rem; font-weight: 800;
+    line-height: 1; color: transparent;
+    -webkit-text-stroke: 1.5px rgba(56,189,248,0.3);
+    flex-shrink: 0; width: 48px;
+  }
+  .why-card h4 { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; color: var(--bright); margin-bottom: 6px; }
+  .why-card p { font-size: 0.86rem; color: var(--muted); }
+
+  /* ── OUTCOMES ── */
+  #outcomes { background: var(--bg); }
+  .outcomes-hero {
+    background: linear-gradient(135deg, rgba(56,189,248,0.08), rgba(129,140,248,0.06));
+    border: 1px solid var(--border2);
+    border-radius: 24px; padding: 56px 48px;
+    margin-top: 60px; position: relative; overflow: hidden;
+  }
+  .outcomes-hero::before {
+    content: ''; position: absolute; right: -80px; top: -80px;
+    width: 360px; height: 360px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(56,189,248,0.08), transparent 70%);
+  }
+  .outcomes-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-bottom: 48px; }
+  .outcome-num {
+    font-family: 'Syne', sans-serif; font-size: 2.8rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    line-height: 1; margin-bottom: 6px;
+  }
+  .outcome-label { font-size: 0.83rem; color: var(--muted); }
+  .outcome-items { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .outcome-item {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 0.88rem; color: var(--text);
+  }
+  .outcome-check { color: var(--accent3); font-size: 1rem; flex-shrink: 0; }
+  .company-logos-row {
+    margin-top: 56px;
+  }
+  .company-logos-row h3 { font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 700; color: var(--bright); text-align: center; margin-bottom: 30px; }
+  .logos-grid {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 14px;
+  }
+  .company-logo-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px 24px;
+    display: flex; align-items: center; justify-content: center;
+    transition: border-color 0.2s, transform 0.2s;
+    min-width: 130px;
+  }
+  .company-logo-card:hover { border-color: var(--border2); transform: translateY(-2px); }
+  .company-logo-text { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1rem; }
+  .logo-infosys { color: #4DA6FF; }
+  .logo-cognizant { color: #3B9EFF; }
+  .logo-tcs { color: #00BFFF; }
+  .logo-wipro { color: #5DADE2; }
+  .logo-accenture { color: #C77DFF; }
+  .logo-hcl { color: #2ECC71; }
+  .logo-capgemini { color: #009FDB; }
+  .logo-tech-mah { color: #D14836; }
+
+  /* ── CTA ── */
+  #cta {
+    background: var(--surface);
+    text-align: center;
+    padding: 100px 5%;
+  }
+  .cta-box {
+    max-width: 700px; margin: 0 auto;
+    background: var(--bg);
+    border: 1px solid var(--border2);
+    border-radius: 28px; padding: 64px 48px;
+    position: relative; overflow: hidden;
+  }
+  .cta-box::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(56,189,248,0.07), transparent 60%);
+    pointer-events: none;
+  }
+  .cta-box h2 {
+    font-family: 'Syne', sans-serif; font-size: 2.4rem; font-weight: 800;
+    color: var(--bright); letter-spacing: -0.8px; margin-bottom: 16px;
+    position: relative;
+  }
+  .cta-box p { color: var(--muted); font-size: 1rem; margin-bottom: 36px; position: relative; }
+  .cta-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; position: relative; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bg); border-top: 1px solid var(--border);
+    padding: 40px 5%; text-align: center;
+  }
+  .footer-logo { font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 800; margin-bottom: 8px; }
+  .footer-logo span { color: var(--accent3); }
+  .footer-tagline { color: var(--muted); font-size: 0.85rem; }
+  .footer-bottom { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.8rem; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .mv-grid, .mentorship-layout, .why-grid { grid-template-columns: 1fr; }
+    .courses-grid { grid-template-columns: 1fr; }
+    .benefits-grid { grid-template-columns: 1fr 1fr; }
+    .outcomes-stats { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+    .cta-box { padding: 40px 24px; }
+  }
+  @media (max-width: 600px) {
+    .benefits-grid { grid-template-columns: 1fr; }
+    .outcome-items { grid-template-columns: 1fr; }
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── TICKER ── */
+  .ticker-wrap { overflow: hidden; background: rgba(56,189,248,0.06); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 12px 0; }
+  .ticker {
+    display: flex; gap: 56px; white-space: nowrap;
+    animation: ticker 22s linear infinite;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--accent);
+  }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .ticker span { opacity: 0.7; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">AY<span></span>VAN</div>
+  <ul class="nav-links">
+    <li><a href="#mission">Mission</a></li>
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#mentorship">Mentorship</a></li>
+    <li><a href="#benefits">Benefits</a></li>
+    <li><a href="#outcomes">Outcomes</a></li>
+  </ul>
+  <button class="nav-cta">Enroll Now →</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-orb1"></div>
+  <div class="hero-orb2"></div>
+  <div class="container hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      India's #1 Career Acceleration Platform for B.Tech Graduates
+    </div>
+    <h1 class="hero-title">
+      Bridge the Gap.<br>
+      <span class="highlight">Land Your Dream</span><br>
+      <span class="highlight2">IT Career.</span>
+    </h1>
+    <p class="hero-sub">
+      Ayvan transforms B.Tech graduates into industry-ready IT professionals through
+      intensive 4–6 month programs with <strong style="color:var(--text)">real mentors</strong> from top MNCs — Infosys, TCS, Cognizant, Wipro and beyond.
+    </p>
+    <div class="hero-actions">
+      <button class="btn-primary">Start Your Journey →</button>
+      <button class="btn-ghost">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16"/></svg>
+        Watch Demo
+      </button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Students Placed</div></div>
+      <div class="stat"><div class="stat-num">4–6</div><div class="stat-label">Month Programs</div></div>
+      <div class="stat"><div class="stat-num">1:1</div><div class="stat-label">Mentorship Model</div></div>
+      <div class="stat"><div class="stat-num">92%</div><div class="stat-label">Placement Rate</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span>Python Full Stack</span> ✦ <span>Java Full Stack</span> ✦ <span>Cybersecurity</span> ✦ <span>1:1 MNC Mentorship</span> ✦ <span>Resume Building</span> ✦ <span>Interview Prep</span> ✦ <span>Real Projects</span> ✦ <span>Career Guidance</span> ✦
+    <span>Python Full Stack</span> ✦ <span>Java Full Stack</span> ✦ <span>Cybersecurity</span> ✦ <span>1:1 MNC Mentorship</span> ✦ <span>Resume Building</span> ✦ <span>Interview Prep</span> ✦ <span>Real Projects</span> ✦ <span>Career Guidance</span> ✦
+  </div>
+</div>
+
+<!-- MISSION & VISION -->
+<section id="mission">
+  <div class="container reveal">
+    <div class="section-tag">// who we are</div>
+    <h2 class="section-title">Redefining How<br>Engineers Get Hired</h2>
+    <p class="section-sub">Ayvan was built for the graduates that colleges leave behind — the ones who graduated but aren't industry-ready yet.</p>
+    <div class="mv-grid">
+      <div class="mv-card">
+        <div class="mv-icon">🎯</div>
+        <div class="mv-label">Our Mission</div>
+        <h3>Close the Industry Gap</h3>
+        <p>Our mission is to bridge the massive gap between what B.Tech colleges teach and what the IT industry actually demands. We empower every engineering graduate with practical skills, real-world experience, and guided mentorship so they can confidently walk into any interview room and land the job they deserve.</p>
+      </div>
+      <div class="mv-card">
+        <div class="mv-icon">🌐</div>
+        <div class="mv-label">Our Vision</div>
+        <h3>India's Most Trusted Career Platform</h3>
+        <p>We envision a future where no B.Tech graduate goes unemployed due to a lack of industry exposure. Ayvan aims to become the most trusted career acceleration ecosystem in India — where every student gets a real mentor, builds real projects, and lands a real job.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+  <div class="container reveal">
+    <div class="section-tag">// programs</div>
+    <h2 class="section-title">Job-Ready Programs in<br>High-Demand Domains</h2>
+    <p class="section-sub">Three intensive, industry-aligned programs designed to turn you into a hire-ready professional in 4–6 months.</p>
+    <div class="courses-grid">
+
+      <!-- PYTHON -->
+      <div class="course-card python">
+        <div class="course-header">
+          <div class="course-icon-row">
+            <div class="course-emoji">.py</div>
+            <span class="course-duration">5–6 Months</span>
+          </div>
+          <h3>Python Full Stack Development</h3>
+          <p>From core Python to deploying scalable web apps — master the complete development stack.</p>
+        </div>
+        <div class="course-body">
+          <div class="curriculum-title">Curriculum Modules</div>
+          <div class="curriculum-modules">
+            <div class="module"><span class="module-dot python"></span>Python Core: OOP, Data Structures, Algorithms</div>
+            <div class="module"><span class="module-dot python"></span>Django & REST Framework — Backend APIs</div>
+            <div class="module"><span class="module-dot python"></span>HTML, CSS, JavaScript & React.js Frontend</div>
+            <div class="module"><span class="module-dot python"></span>MySQL / PostgreSQL & ORM Mastery</div>
+            <div class="module"><span class="module-dot python"></span>Git, GitHub & Version Control Workflows</div>
+            <div class="module"><span class="module-dot python"></span>Docker Basics, Deployment on AWS/Heroku</div>
+            <div class="module"><span class="module-dot python"></span>Capstone Project: End-to-End Web App</div>
+          </div>
+          <div class="curriculum-title">Tools & Technologies</div>
+          <div class="tool-logos">
+            <span class="tool-badge">
+              <!-- Python SVG -->
+              <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15.885 2C9.875 2 10.256 4.67 10.256 4.67l.007 2.757h5.735v.828H7.928s-3.928-.446-3.928 5.62 3.429 5.858 3.429 5.858h2.047v-2.82s-.11-3.43 3.373-3.43h5.804s3.262.053 3.262-3.152V5.392S22.427 2 15.885 2zm-3.22 1.862a1.044 1.044 0 1 1 0 2.088 1.044 1.044 0 0 1 0-2.088z" fill="#3776AB"/><path d="M16.115 30C22.125 30 21.744 27.33 21.744 27.33l-.007-2.757H16v-.828h8.072s3.928.446 3.928-5.62-3.429-5.858-3.429-5.858h-2.047v2.82s.11 3.43-3.373 3.43h-5.804s-3.262-.053-3.262 3.152v5.938S9.573 30 16.115 30zm3.22-1.862a1.044 1.044 0 1 1 0-2.088 1.044 1.044 0 0 1 0 2.088z" fill="#FFD43B"/></svg>
+              Python
+            </span>
+            <span class="tool-badge">
+              <!-- GitHub SVG -->
+              <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+              GitHub
+            </span>
+            <span class="tool-badge">
+              <!-- VSCode SVG -->
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17.5 1.5L8.5 11.5 4 7.5 1.5 9l4.5 3.5L1.5 16 4 17.5l4.5-4 9 10L22.5 21V3L17.5 1.5z" fill="#0078D4"/><path d="M17.5 1.5v21l-9-10L4 17.5 1.5 16l4.5-3.5L1.5 9 4 7.5l4.5 4 9-10z" fill="#1B8FDE" opacity="0.5"/></svg>
+              VS Code
+            </span>
+            <span class="tool-badge">
+              <svg viewBox="0 0 24 24" fill="#61DAFB" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="2.05"/><path d="M12 5.5C8.686 5.5 5.743 6.316 3.6 7.62 1.457 8.924 0 10.706 0 12s1.457 3.076 3.6 4.38c2.143 1.304 5.086 2.12 8.4 2.12s6.257-.816 8.4-2.12C22.543 15.076 24 13.294 24 12s-1.457-3.076-3.6-4.38C18.257 6.316 15.314 5.5 12 5.5z" stroke="#61DAFB" stroke-width="1" fill="none"/><path d="M7.5 12C7.5 8.686 8.316 5.743 9.62 3.6 10.924 1.457 12.706 0 14 0s3.076 1.457 4.38 3.6c1.304 2.143 2.12 5.086 2.12 8.4s-.816 6.257-2.12 8.4C17.076 22.543 15.294 24 14 24s-3.076-1.457-4.38-3.6C8.316 18.257 7.5 15.314 7.5 12z" stroke="#61DAFB" stroke-width="1" fill="none"/></svg>
+              React.js
+            </span>
+            <span class="tool-badge">Django</span>
+            <span class="tool-badge">MySQL</span>
+            <span class="tool-badge">Docker</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- JAVA -->
+      <div class="course-card java">
+        <div class="course-header">
+          <div class="course-icon-row">
+            <div class="course-emoji">.java</div>
+            <span class="course-duration">5–6 Months</span>
+          </div>
+          <h3>Java Full Stack Development</h3>
+          <p>Enterprise-grade Java development with modern frameworks trusted by global MNCs worldwide.</p>
+        </div>
+        <div class="course-body">
+          <div class="curriculum-title">Curriculum Modules</div>
+          <div class="curriculum-modules">
+            <div class="module"><span class="module-dot java"></span>Core Java: OOP, Collections, Generics, Streams</div>
+            <div class="module"><span class="module-dot java"></span>Spring Boot & Spring MVC — REST API Dev</div>
+            <div class="module"><span class="module-dot java"></span>Hibernate & JPA — Database Persistence Layer</div>
+            <div class="module"><span class="module-dot java"></span>Angular / React — Frontend Integration</div>
+            <div class="module"><span class="module-dot java"></span>MySQL / Oracle & Query Optimization</div>
+            <div class="module"><span class="module-dot java"></span>Microservices Architecture & API Gateway</div>
+            <div class="module"><span class="module-dot java"></span>Capstone: Enterprise-Grade Full Stack App</div>
+          </div>
+          <div class="curriculum-title">Tools & Technologies</div>
+          <div class="tool-logos">
+            <span class="tool-badge">
+              <!-- Java SVG -->
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8.851 18.56s-.917.534.653.714c1.902.218 2.874.187 4.969-.211 0 0 .552.346 1.321.646-4.699 2.013-10.633-.118-6.943-1.149M8.276 15.933s-1.028.761.542.924c2.032.209 3.636.227 6.413-.308 0 0 .384.389.987.602-5.679 1.661-12.007.13-7.942-1.218M13.116 11.475c1.158 1.333-.304 2.533-.304 2.533s2.939-1.518 1.589-3.418c-1.261-1.772-2.228-2.652 3.007-5.688 0-.001-8.216 2.051-4.292 6.573M19.33 20.504s.679.559-.747.991c-2.712.822-11.288 1.069-13.669.033-.856-.373.749-.891 1.254-.999.527-.114.828-.093.828-.093-.953-.671-6.156 1.317-2.643 1.887 9.58 1.553 17.462-.7 14.977-1.819M9.292 13.21s-4.362 1.036-1.544 1.412c1.189.159 3.561.123 5.77-.062 1.806-.152 3.618-.477 3.618-.477s-.637.272-1.098.587c-4.429 1.165-12.986.623-10.522-.568 2.082-1.006 3.776-.892 3.776-.892M17.116 17.584c4.503-2.34 2.421-4.589.968-4.285-.355.074-.515.138-.515.138s.132-.207.385-.297c2.875-1.011 5.086 2.981-.928 4.562 0-.001.07-.062.09-.118M14.401 0s2.494 2.494-2.365 6.33c-3.896 3.077-.888 4.832-.001 6.836-2.274-2.053-3.943-3.858-2.824-5.539 1.644-2.469 6.197-3.665 5.19-7.627M9.734 23.924c4.322.277 10.959-.153 11.116-2.198 0 0-.302.775-3.572 1.391-3.688.694-8.239.613-10.937.168 0-.001.553.457 3.393.639" fill="#E76F00"/></svg>
+              Java
+            </span>
+            <span class="tool-badge">
+              <svg viewBox="0 0 24 24" fill="#6DB33F" xmlns="http://www.w3.org/2000/svg"><path d="M11.904 0C5.39 0 0 5.39 0 11.904s5.39 11.904 11.904 11.904S23.808 18.418 23.808 11.904 18.418 0 11.904 0zm0 2.164c5.372 0 9.74 4.368 9.74 9.74s-4.368 9.74-9.74 9.74-9.74-4.368-9.74-9.74 4.368-9.74 9.74-9.74zm-.948 3.524v4.572H7.28l4.624 7.676 4.624-7.676h-3.676V5.688H10.956z"/></svg>
+              Spring Boot
+            </span>
+            <span class="tool-badge">
+              <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+              GitHub
+            </span>
+            <span class="tool-badge">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17.5 1.5L8.5 11.5 4 7.5 1.5 9l4.5 3.5L1.5 16 4 17.5l4.5-4 9 10L22.5 21V3L17.5 1.5z" fill="#0078D4"/></svg>
+              VS Code
+            </span>
+            <span class="tool-badge">Hibernate</span>
+            <span class="tool-badge">Angular</span>
+            <span class="tool-badge">Maven</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CYBERSECURITY -->
+      <div class="course-card cyber">
+        <div class="course-header">
+          <div class="course-icon-row">
+            <div class="course-emoji">🛡️</div>
+            <span class="course-duration">4–5 Months</span>
+          </div>
+          <h3>Cybersecurity</h3>
+          <p>Master offensive and defensive security, ethical hacking, and incident response for real-world threats.</p>
+        </div>
+        <div class="course-body">
+          <div class="curriculum-title">Curriculum Modules</div>
+          <div class="curriculum-modules">
+            <div class="module"><span class="module-dot cyber"></span>Networking Fundamentals: OSI, TCP/IP, Protocols</div>
+            <div class="module"><span class="module-dot cyber"></span>Linux Essentials & Command Line Proficiency</div>
+            <div class="module"><span class="module-dot cyber"></span>Ethical Hacking & Penetration Testing Basics</div>
+            <div class="module"><span class="module-dot cyber"></span>Vulnerability Assessment using Nmap & Nessus</div>
+            <div class="module"><span class="module-dot cyber"></span>Exploitation with Metasploit Framework</div>
+            <div class="module"><span class="module-dot cyber"></span>Web Application Security: OWASP Top 10</div>
+            <div class="module"><span class="module-dot cyber"></span>SOC Operations, SIEM & Incident Response</div>
+          </div>
+          <div class="curriculum-title">Tools & Technologies</div>
+          <div class="tool-logos">
+            <span class="tool-badge">
+              <!-- Kali/Shield icon -->
+              <svg viewBox="0 0 24 24" fill="#268BEE" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L4 6v6c0 5.5 3.5 10.7 8 12 4.5-1.3 8-6.5 8-12V6L12 2z" stroke="#268BEE" stroke-width="1.5" fill="none"/><path d="M9 12l2 2 4-4" stroke="#268BEE" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Kali Linux
+            </span>
+            <span class="tool-badge">
+              <!-- Nmap icon (radar) -->
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" stroke="#0E7CE2" stroke-width="1.5"/><circle cx="12" cy="12" r="6" stroke="#0E7CE2" stroke-width="1" opacity="0.6"/><circle cx="12" cy="12" r="2" fill="#0E7CE2"/><path d="M12 12L18 6" stroke="#0E7CE2" stroke-width="1.5" stroke-linecap="round"/></svg>
+              Nmap
+            </span>
+            <span class="tool-badge">
+              <!-- Metasploit (terminal) -->
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="4" width="20" height="16" rx="2" stroke="#34D399" stroke-width="1.5"/><path d="M6 9l3 3-3 3M12 15h4" stroke="#34D399" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Metasploit
+            </span>
+            <span class="tool-badge">
+              <svg viewBox="0 0 24 24" fill="#FCC624" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+              Linux
+            </span>
+            <span class="tool-badge">Burp Suite</span>
+            <span class="tool-badge">Wireshark</span>
+            <span class="tool-badge">OWASP</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end courses-grid -->
+  </div>
+</section>
+
+<!-- MENTORSHIP -->
+<section id="mentorship">
+  <div class="container reveal">
+    <div class="section-tag">// the ayvan advantage</div>
+    <h2 class="section-title">How Our 1:1 Mentorship<br>Model Works</h2>
+    <p class="section-sub">Every Ayvan student gets a dedicated mentor currently working at a top MNC. Not a recording. A real professional in your corner.</p>
+    <div class="mentorship-layout">
+      <div class="mentor-steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div>
+            <h4>Profile Matching & Onboarding</h4>
+            <p>We analyze your background, goals, and the domain you've chosen to match you with the ideal mentor from top MNCs like Infosys, TCS, Cognizant, and Wipro.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div>
+            <h4>Structured Weekly Sessions</h4>
+            <p>Regular 1-on-1 video sessions with your assigned mentor. Get direct guidance on concepts, code reviews, and real-world best practices — exactly how it's done in your future workplace.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div>
+            <h4>Real-World Project Building</h4>
+            <p>Your mentor assigns industry-grade projects based on actual client scenarios they've worked on. Your portfolio is built with real experience, not tutorials.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <div>
+            <h4>Interview Prep & Resume Review</h4>
+            <p>Mock technical rounds, HR simulations, resume polishing, and LinkedIn optimization — your mentor prepares you for the exact interview process at MNCs.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">05</div>
+          <div>
+            <h4>Placement Support & Career Coaching</h4>
+            <p>Even after training, Ayvan mentors provide job referrals, placement coordination, and ongoing career guidance until you're placed and thriving.</p>
+          </div>
+        </div>
+      </div>
+      <div class="mentor-visual">
+        <div class="mentor-card-inner">
+          <div class="mentor-avatar">R</div>
+          <div class="mentor-name">Rupa</div>
+          <div class="mentor-role">// Senior Software Engineer @ Infosys</div>
+          <div class="mentor-tags">
+            <span class="mentor-tag">Java Specialist</span>
+            <span class="mentor-tag">7+ Years Exp</span>
+            <span class="mentor-tag">Microservices</span>
+          </div>
+          <div class="mentor-quote">
+            "I mentor students to think and work like day-one engineers at an MNC. Not just concepts — I teach them how real teams collaborate, review code, and ship products."
+          </div>
+          <div class="mnc-badges" style="margin-top:24px">
+            <span class="mnc-badge mnc-infosys">🔵 Infosys</span>
+            <span class="mnc-badge mnc-cognizant">🔷 Cognizant</span>
+            <span class="mnc-badge mnc-tcs">🌀 TCS</span>
+            <span class="mnc-badge mnc-wipro">💧 Wipro</span>
+            <span class="mnc-badge mnc-accenture">⚡ Accenture</span>
+            <span class="mnc-badge mnc-hcl">🟢 HCL Tech</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section id="benefits">
+  <div class="container reveal">
+    <div class="section-tag">// student benefits</div>
+    <h2 class="section-title">Everything You Need<br>to Succeed</h2>
+    <p class="section-sub">Ayvan is not just a course — it's a complete career launchpad engineered around your success.</p>
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon">👨‍💼</div>
+        <h4>Dedicated MNC Mentor</h4>
+        <p>One personal mentor from a top MNC, assigned exclusively to you. Direct access via sessions, messages, and code reviews throughout your program.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🏗️</div>
+        <h4>Industry-Grade Projects</h4>
+        <p>Build 3–5 real-world projects that solve actual business problems. Projects that appear on your resume as genuine professional work, not bootcamp exercises.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🎯</div>
+        <h4>Personalized Doubt Clearing</h4>
+        <p>No more being one of 200 students in a webinar. Get your doubts cleared in private sessions with a mentor who understands your specific pace and background.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">📄</div>
+        <h4>Resume & LinkedIn Overhaul</h4>
+        <p>Your mentor reviews your resume with an MNC recruiter's eye. LinkedIn profile optimized for maximum visibility to tech hiring managers and HR teams.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🎤</div>
+        <h4>Mock Interviews & HR Prep</h4>
+        <p>Multiple rounds of mock technical and HR interviews modeled after actual MNC hiring processes. Detailed feedback after every session.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🌐</div>
+        <h4>Live Industry Practices</h4>
+        <p>Learn Agile, Git workflows, JIRA, code reviews, and sprint-based development — the way teams actually work inside top IT companies.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🤝</div>
+        <h4>Placement Assistance</h4>
+        <p>Direct job referrals from mentors, connections to Ayvan's hiring partner network, and continuous placement support until you receive your offer letter.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">📊</div>
+        <h4>Progress Tracking</h4>
+        <p>Weekly performance reports, skill assessment checkpoints, and a growth dashboard so you always know exactly where you stand on your career journey.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🔗</div>
+        <h4>Lifetime Alumni Network</h4>
+        <p>Join a growing community of Ayvan alumni placed across top IT companies. A network that opens doors long after your program ends.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY AYVAN -->
+<section id="why">
+  <div class="container reveal">
+    <div class="section-tag">// why ayvan</div>
+    <h2 class="section-title">The Difference You'll<br>Feel from Day One</h2>
+    <p class="section-sub">Compared to traditional coaching institutes and generic online courses, Ayvan is built differently — from the ground up for employability.</p>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-number">01</div>
+        <div>
+          <h4>Real Mentors, Not Just Content</h4>
+          <p>Every other platform gives you videos. Ayvan gives you a mentor who is working at Infosys or Cognizant right now and will personally guide your growth.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-number">02</div>
+        <div>
+          <h4>Industry-First Curriculum</h4>
+          <p>Our curriculum is co-designed with MNC engineers, updated every quarter to reflect what companies are actually hiring for — not what was relevant 3 years ago.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-number">03</div>
+        <div>
+          <h4>Outcomes Over Content Hours</h4>
+          <p>We don't measure success in hours of video watched. We measure it in interviews cracked, skills mastered, and offer letters received.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-number">04</div>
+        <div>
+          <h4>Small Batches, Big Impact</h4>
+          <p>Ayvan intentionally limits batch sizes to ensure every student receives the attention they deserve. Quality over quantity — always.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-number">05</div>
+        <div>
+          <h4>Built for B.Tech Graduates</h4>
+          <p>We understand the specific challenges of engineering graduates — theory-heavy education, lack of practical exposure, and placement anxiety. Ayvan solves all three.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-number">06</div>
+        <div>
+          <h4>No Job, No Full Fee</h4>
+          <p>We're so confident in our model that Ayvan offers outcome-based payment plans. Your success is literally our business model — we win when you do.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUTCOMES -->
+<section id="outcomes">
+  <div class="container reveal">
+    <div class="section-tag">// career outcomes</div>
+    <h2 class="section-title">What Happens After<br>You Graduate from Ayvan</h2>
+    <p class="section-sub">Our students don't just complete a course — they transform into job-ready professionals that companies are competing to hire.</p>
+    <div class="outcomes-hero">
+      <div class="outcomes-stats">
+        <div>
+          <div class="outcome-num">92%</div>
+          <div class="outcome-label">Placement Rate within 6 months</div>
+        </div>
+        <div>
+          <div class="outcome-num">4.5L+</div>
+          <div class="outcome-label">Average First CTC (Annual)</div>
+        </div>
+        <div>
+          <div class="outcome-num">500+</div>
+          <div class="outcome-label">Students Successfully Placed</div>
+        </div>
+        <div>
+          <div class="outcome-num">50+</div>
+          <div class="outcome-label">Hiring Company Partners</div>
+        </div>
+      </div>
+      <div class="outcome-items">
+        <div class="outcome-item"><span class="outcome-check">✦</span> Resume that stands out to MNC recruiters</div>
+        <div class="outcome-item"><span class="outcome-check">✦</span> Portfolio of 3–5 real-world projects</div>
+        <div class="outcome-item"><span class="outcome-check">✦</span> Confident in technical interview rounds</div>
+        <div class="outcome-item"><span class="outcome-check">✦</span> Industry certifications and proof of skills</div>
+        <div class="outcome-item"><span class="outcome-check">✦</span> Direct referrals from your MNC mentor</div>
+        <div class="outcome-item"><span class="outcome-check">✦</span> Lifetime access to Ayvan alumni network</div>
+        <div class="outcome-item"><span class="outcome-check">✦</span> Proficiency in tools used at top IT companies</div>
+        <div class="outcome-item"><span class="outcome-check">✦</span> Clear career roadmap for the next 3–5 years</div>
+      </div>
+    </div>
+
+    <!-- Company Logos -->
+    <div class="company-logos-row reveal">
+      <h3>Our Students Work At</h3>
+      <div class="logos-grid">
+        <div class="company-logo-card">
+          <span class="company-logo-text logo-infosys">
+            <svg width="20" height="20" viewBox="0 0 40 40" style="margin-right:6px;vertical-align:middle" fill="none"><rect width="40" height="40" rx="8" fill="rgba(0,82,163,0.2)"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-weight="900" font-size="11" fill="#4DA6FF">INF</text></svg>
+            Infosys
+          </span>
+        </div>
+        <div class="company-logo-card">
+          <span class="company-logo-text logo-cognizant">
+            <svg width="20" height="20" viewBox="0 0 40 40" style="margin-right:6px;vertical-align:middle" fill="none"><rect width="40" height="40" rx="8" fill="rgba(0,100,204,0.2)"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-weight="900" font-size="10" fill="#3B9EFF">CTS</text></svg>
+            Cognizant
+          </span>
+        </div>
+        <div class="company-logo-card">
+          <span class="company-logo-text logo-tcs">
+            <svg width="20" height="20" viewBox="0 0 40 40" style="margin-right:6px;vertical-align:middle" fill="none"><rect width="40" height="40" rx="8" fill="rgba(0,100,148,0.2)"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-weight="900" font-size="11" fill="#00BFFF">TCS</text></svg>
+            TCS
+          </span>
+        </div>
+        <div class="company-logo-card">
+          <span class="company-logo-text logo-wipro">
+            <svg width="20" height="20" viewBox="0 0 40 40" style="margin-right:6px;vertical-align:middle" fill="none"><rect width="40" height="40" rx="8" fill="rgba(52,152,219,0.2)"/><circle cx="20" cy="20" r="9" stroke="#5DADE2" stroke-width="2" fill="none"/><circle cx="20" cy="20" r="4" fill="#5DADE2" opacity="0.6"/></svg>
+            Wipro
+          </span>
+        </div>
+        <div class="company-logo-card">
+          <span class="company-logo-text logo-accenture">
+            <svg width="20" height="20" viewBox="0 0 40 40" style="margin-right:6px;vertical-align:middle" fill="none"><rect width="40" height="40" rx="8" fill="rgba(167,85,204,0.2)"/><path d="M10 28L20 12L30 28" stroke="#C77DFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Accenture
+          </span>
+        </div>
+        <div class="company-logo-card">
+          <span class="company-logo-text logo-hcl">
+            <svg width="20" height="20" viewBox="0 0 40 40" style="margin-right:6px;vertical-align:middle" fill="none"><rect width="40" height="40" rx="8" fill="rgba(0,130,60,0.2)"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-weight="900" font-size="10" fill="#2ECC71">HCL</text></svg>
+            HCL Tech
+          </span>
+        </div>
+        <div class="company-logo-card">
+          <span class="company-logo-text logo-capgemini">
+            <svg width="20" height="20" viewBox="0 0 40 40" style="margin-right:6px;vertical-align:middle" fill="none"><rect width="40" height="40" rx="8" fill="rgba(0,159,219,0.2)"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-weight="900" font-size="8" fill="#009FDB">CAP</text></svg>
+            Capgemini
+          </span>
+        </div>
+        <div class="company-logo-card">
+          <span class="company-logo-text logo-tech-mah">
+            <svg width="20" height="20" viewBox="0 0 40 40" style="margin-right:6px;vertical-align:middle" fill="none"><rect width="40" height="40" rx="8" fill="rgba(209,72,54,0.2)"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-weight="900" font-size="8" fill="#D14836">TML</text></svg>
+            Tech Mahindra
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="container">
+    <div class="cta-box">
+      <div class="section-tag" style="margin-bottom:20px">// take the leap</div>
+      <h2>Your IT Career Starts<br>Here. Start Today.</h2>
+      <p>Join hundreds of B.Tech graduates who transformed their career trajectory with Ayvan. The only thing standing between you and your dream job is the right mentor.</p>
+      <div class="cta-actions">
+        <button class="btn-primary">Apply for Free Counselling →</button>
+        <button class="btn-ghost">Download Brochure</button>
+      </div>
+      <p style="font-size:0.8rem;color:var(--muted);margin-top:24px;margin-bottom:0">
+        🔒 No payment required to start · Free career assessment included
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">AY<span></span>VAN</div>
+  <p class="footer-tagline">Career Acceleration for B.Tech Graduates · Python · Java · Cybersecurity</p>
+  <div class="footer-bottom">
+    © 2025 Ayvan Technologies Pvt. Ltd. · Built with purpose for India's engineers.
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Nav scroll effect
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 40) {
+      nav.style.borderBottomColor = 'rgba(99,179,237,0.18)';
+    } else {
+      nav.style.borderBottomColor = 'rgba(99,179,237,0.12)';
+    }
+  });
+
+  // Stagger course cards on load
+  document.querySelectorAll('.course-card').forEach((card, i) => {
+    card.style.animationDelay = `${i * 0.12}s`;
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(20px)';
+    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease, border-color 0.3s, box-shadow 0.3s';
+    setTimeout(() => {
+      card.style.opacity = '1';
+      card.style.transform = 'translateY(0)';
+    }, 300 + i * 120);
+  });
+
+  // Counter animation
+  function animateCounter(el) {
+    const target = parseFloat(el.textContent);
+    const isDecimal = el.textContent.includes('.');
+    const suffix = el.textContent.replace(/[\d.]/g, '');
+    const prefix = el.textContent.replace(/[^₹]/g, '').replace(/[\d.+%LM]/g, '');
+    let current = 0;
+    const duration = 1800;
+    const step = target / (duration / 16);
+    const timer = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = (isDecimal ? current.toFixed(1) : Math.floor(current)) + suffix;
+      if (current >= target) clearInterval(timer);
+    }, 16);
+  }
+
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.outcome-num').forEach(animateCounter);
+        counterObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.outcomes-hero').forEach(el => counterObserver.observe(el));
+</script>
+</body>
+</html>
